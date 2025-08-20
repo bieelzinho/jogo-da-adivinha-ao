@@ -1,0 +1,56 @@
+
+  <h1>Jogo de Adivinhação</h1>
+  <div id="game">
+    <p>Tente adivinhar o número de 1 a 100</p>
+    <input type="number" id="guessInput" min="1" max="100" />
+    <button onclick="checkGuess()">Enviar</button>
+    <button onclick="resetGame()">Resetar</button>
+    
+    <div id="message"></div>
+    <div id="attempts"></div>
+  </div>
+
+  <script>
+    let randomNumber;
+    let attempts;
+
+    function initGame() {
+      randomNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById("message").textContent = '';
+      document.getElementById("attempts").textContent = '';
+      document.getElementById("guessInput").value = '';
+    }
+
+    function checkGuess() {
+      const guess = parseInt(document.getElementById("guessInput").value);
+
+      if (isNaN(guess) || guess < 1 || guess > 100) {
+        document.getElementById("message").textContent = 'Por favor, insira um número entre 1 e 100.';
+        return;
+      }
+
+      attempts++;
+
+      if (guess === randomNumber) {
+        document.getElementById("message").textContent = `Parabéns! Você acertou o número ${randomNumber}.`;
+        document.getElementById("attempts").textContent = `Você acertou em ${attempts} tentativa(s)!`;
+      } else if (guess < randomNumber) {
+        document.getElementById("message").textContent = 'Tente um número maior.';
+      } else {
+        document.getElementById("message").textContent = 'Tente um número menor.';
+      }
+
+      document.getElementById("guessInput").value = '';
+    }
+
+    function resetGame() {
+      initGame();
+    }
+
+    // Iniciar o jogo ao carregar
+    window.onload = initGame;
+  </script>
+
+</body>
+</html>
